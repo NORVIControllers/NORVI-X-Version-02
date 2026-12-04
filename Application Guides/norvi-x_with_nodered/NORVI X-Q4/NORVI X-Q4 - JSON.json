@@ -1,0 +1,850 @@
+[
+    {
+        "id": "a40000000000a001",
+        "type": "tab",
+        "label": "NORVI X1 Q4 Modbus Dashboard",
+        "disabled": false,
+        "info": "NORVI X1 + X-Q4 module over Modbus TCP: 4 output switches, an All OFF button, output state indicators, table and online/offline status. Set the IP in the Modbus client config node (Read Q4 > pencil icon next to Server).\nWrites go to holding registers 0-4 (function code 6). Reads use input registers 0-5 (function code 4).",
+        "env": []
+    },
+    {
+        "id": "a40000000000a002",
+        "type": "modbus-client",
+        "name": "NORVI X1 (set IP here)",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.100",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "a40000000000a003",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "a40000000000a004",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "a40000000000a005",
+        "type": "ui-page",
+        "name": "NORVI X1 Q4",
+        "ui": "a40000000000a003",
+        "path": "/q4",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "a40000000000a004",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "a40000000000a006",
+        "type": "ui-group",
+        "name": "Output control",
+        "page": "a40000000000a005",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a40000000000a007",
+        "type": "ui-group",
+        "name": "Output state",
+        "page": "a40000000000a005",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a40000000000a008",
+        "type": "ui-group",
+        "name": "Q4 Status",
+        "page": "a40000000000a005",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a40000000000c001",
+        "type": "comment",
+        "z": "a40000000000a001",
+        "name": "SETTINGS: change IP, port and unit ID",
+        "info": "Double-click \"Read Q4\", click the pencil icon next to Server,\nand edit Host (IP address), TCP port and Unit-Id.\nThis is the only place these settings are used.\nThe write nodes use the same client. Leave their Unit-Id empty.",
+        "x": 510,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "a40000000000c002",
+        "type": "comment",
+        "z": "a40000000000a001",
+        "name": "1. CONTROL: switches write holding registers 0-3 (function code 6)",
+        "info": "Each switch sends 1 (ON) or 0 (OFF) to one Modbus write node. The X1 accepts only 0 or 1.",
+        "x": 450,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "a40000000000d001",
+        "type": "ui-switch",
+        "z": "a40000000000a001",
+        "group": "a40000000000a006",
+        "name": "TR1 switch",
+        "label": "TR1 output",
+        "tooltip": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "a40000000000e001"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000e001",
+        "type": "modbus-write",
+        "z": "a40000000000a001",
+        "name": "Write TR1",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "0",
+        "quantity": "1",
+        "server": "a40000000000a002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 400,
+        "y": 140,
+        "wires": [
+            [],
+            [
+                "a40000000000f001"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000d002",
+        "type": "ui-switch",
+        "z": "a40000000000a001",
+        "group": "a40000000000a006",
+        "name": "TR2 switch",
+        "label": "TR2 output",
+        "tooltip": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 150,
+        "y": 190,
+        "wires": [
+            [
+                "a40000000000e002"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000e002",
+        "type": "modbus-write",
+        "z": "a40000000000a001",
+        "name": "Write TR2",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "1",
+        "quantity": "1",
+        "server": "a40000000000a002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 400,
+        "y": 190,
+        "wires": [
+            [],
+            [
+                "a40000000000f001"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000d003",
+        "type": "ui-switch",
+        "z": "a40000000000a001",
+        "group": "a40000000000a006",
+        "name": "TR3 switch",
+        "label": "TR3 output",
+        "tooltip": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "a40000000000e003"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000e003",
+        "type": "modbus-write",
+        "z": "a40000000000a001",
+        "name": "Write TR3",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "2",
+        "quantity": "1",
+        "server": "a40000000000a002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 400,
+        "y": 240,
+        "wires": [
+            [],
+            [
+                "a40000000000f001"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000d004",
+        "type": "ui-switch",
+        "z": "a40000000000a001",
+        "group": "a40000000000a006",
+        "name": "TR4 switch",
+        "label": "TR4 output",
+        "tooltip": "",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 150,
+        "y": 290,
+        "wires": [
+            [
+                "a40000000000e004"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000e004",
+        "type": "modbus-write",
+        "z": "a40000000000a001",
+        "name": "Write TR4",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "3",
+        "quantity": "1",
+        "server": "a40000000000a002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 400,
+        "y": 290,
+        "wires": [
+            [],
+            [
+                "a40000000000f001"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000d010",
+        "type": "ui-button",
+        "z": "a40000000000a001",
+        "group": "a40000000000a006",
+        "name": "All OFF button",
+        "label": "All outputs OFF",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "0",
+        "payloadType": "num",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 350,
+        "wires": [
+            [
+                "a40000000000e010"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000e010",
+        "type": "modbus-write",
+        "z": "a40000000000a001",
+        "name": "Write all OFF (mask)",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "4",
+        "quantity": "1",
+        "server": "a40000000000a002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 420,
+        "y": 350,
+        "wires": [
+            [],
+            [
+                "a40000000000f001"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000f001",
+        "type": "debug",
+        "z": "a40000000000a001",
+        "name": "Write responses",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 680,
+        "y": 245,
+        "wires": []
+    },
+    {
+        "id": "a40000000000c003",
+        "type": "comment",
+        "z": "a40000000000a001",
+        "name": "2. READ: input registers 0-5 every 1 s (function code 4)",
+        "info": "0-3 output state (1 = ON), 4 bitmask, 5 heartbeat.",
+        "x": 420,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b001",
+        "type": "modbus-read",
+        "z": "a40000000000a001",
+        "name": "Read Q4",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "InputRegister",
+        "adr": "0",
+        "quantity": "6",
+        "rate": "1",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "a40000000000a002",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 110,
+        "y": 470,
+        "wires": [
+            [
+                "a40000000000b003",
+                "a40000000000b002"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "a40000000000b002",
+        "type": "debug",
+        "z": "a40000000000a001",
+        "name": "Debug Q4 data",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 330,
+        "y": 430,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b003",
+        "type": "function",
+        "z": "a40000000000a001",
+        "name": "Decode Q4 data",
+        "func": "// Registers: 0-3 output state (1 = ON), 4 bitmask, 5 heartbeat\nconst r = msg.payload;\n\n// Watchdog: remember when the heartbeat last changed\nconst hb = r[5];\nif (hb !== flow.get(\"lastHb\")) {\n    flow.set(\"lastHb\", hb);\n    flow.set(\"lastChange\", Date.now());\n}\n\nmsg.payload = {\n    states: [r[0] === 1, r[1] === 1, r[2] === 1, r[3] === 1],\n    heartbeat: hb\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 520,
+        "wires": [
+            [
+                "a40000000000b004",
+                "a40000000000b00c",
+                "a40000000000b005",
+                "a40000000000b007"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000c004",
+        "type": "comment",
+        "z": "a40000000000a001",
+        "name": "3. STATE: indicators and status line show what the X1 is driving",
+        "info": "Read-back of the state registers. The X-Q4 has no load feedback, so this is the commanded state, not the load current.",
+        "x": 450,
+        "y": 570,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b004",
+        "type": "ui-template",
+        "z": "a40000000000a001",
+        "group": "a40000000000a007",
+        "name": "Output indicators",
+        "order": 1,
+        "width": 6,
+        "height": 3,
+        "head": "",
+        "format": "<template>\n  <div class=\"q4-wrap\">\n    <div v-for=\"(on, i) in (msg && msg.payload && msg.payload.states) || []\" :key=\"i\" class=\"q4-in\">\n      <span class=\"q4-dot\" :class=\"{ 'q4-on': on }\"></span>\n      <div>\n        <div class=\"q4-name\">TR{{ i + 1 }}</div>\n        <div class=\"q4-state\">{{ on ? 'ON' : 'OFF' }}</div>\n        <div class=\"q4-level\">{{ on ? '24 V at terminal' : 'terminal floating' }}</div>\n      </div>\n    </div>\n  </div>\n</template>\n<style>\n.q4-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }\n.q4-in { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; }\n.q4-dot { width: 28px; height: 28px; border-radius: 50%; background: #9aa0a6; flex: none; }\n.q4-dot.q4-on { background: #2ca02c; box-shadow: 0 0 8px #2ca02c; }\n.q4-name { font-weight: 600; }\n.q4-state { font-size: 1.2em; font-weight: 700; }\n.q4-level { font-size: 0.8em; opacity: 0.7; }\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 620,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a40000000000b00c",
+        "type": "function",
+        "z": "a40000000000a001",
+        "name": "Output summary",
+        "func": "const s = msg.payload.states;\nmsg.payload = s.map((on, i) => \"TR\" + (i + 1) + \": \" + (on ? \"ON\" : \"OFF\")).join(\"   |   \");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 680,
+        "wires": [
+            [
+                "a40000000000b00d"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000b00d",
+        "type": "ui-text",
+        "z": "a40000000000a001",
+        "group": "a40000000000a007",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Output status",
+        "label": "Output status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 850,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b005",
+        "type": "function",
+        "z": "a40000000000a001",
+        "name": "Sync switches",
+        "func": "// Move a switch only when the real state changed since the last read,\n// so a click is never overwritten by an older reading.\nconst s = msg.payload.states;\nconst last = flow.get(\"lastStates\") || [];\nconst out = [null, null, null, null];\ns.forEach((on, i) => {\n    if (last[i] !== on) out[i] = { payload: on ? 1 : 0 };\n});\nflow.set(\"lastStates\", s);\nreturn out;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 640,
+        "wires": [
+            [
+                "a40000000000d001"
+            ],
+            [
+                "a40000000000d002"
+            ],
+            [
+                "a40000000000d003"
+            ],
+            [
+                "a40000000000d004"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000c005",
+        "type": "comment",
+        "z": "a40000000000a001",
+        "name": "4. TABLE: output summary",
+        "info": "Output, GPIO, state and terminal level.",
+        "x": 450,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b007",
+        "type": "function",
+        "z": "a40000000000a001",
+        "name": "Format table",
+        "func": "const gpio = [\"IO14\", \"IO37\", \"IO41\", \"IO35\"];\nmsg.payload = msg.payload.states.map((on, i) => ({\n    \"Output\": \"TR\" + (i + 1),\n    \"GPIO\": gpio[i],\n    \"State\": on ? \"ON\" : \"OFF\",\n    \"Terminal\": on ? \"24 V\" : \"floating\"\n}));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 790,
+        "wires": [
+            [
+                "a40000000000b008"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000b008",
+        "type": "ui-table",
+        "z": "a40000000000a001",
+        "group": "a40000000000a008",
+        "name": "Q4 Table",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 850,
+        "y": 790,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a40000000000c006",
+        "type": "comment",
+        "z": "a40000000000a001",
+        "name": "5. CONNECTION: ONLINE / OFFLINE watchdog",
+        "info": "ONLINE while the heartbeat register keeps changing, OFFLINE if it stops for 5 s.",
+        "x": 450,
+        "y": 850,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b009",
+        "type": "inject",
+        "z": "a40000000000a001",
+        "name": "Every 1 s (connection check)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 900,
+        "wires": [
+            [
+                "a40000000000b00a"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000b00a",
+        "type": "function",
+        "z": "a40000000000a001",
+        "name": "Connection status",
+        "func": "const age = Date.now() - (flow.get(\"lastChange\") || 0);\nmsg.payload = (age < 5000) ? \"ONLINE\" : \"OFFLINE\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 940,
+        "wires": [
+            [
+                "a40000000000b00b"
+            ]
+        ]
+    },
+    {
+        "id": "a40000000000b00b",
+        "type": "ui-text",
+        "z": "a40000000000a001",
+        "group": "a40000000000a008",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Connection",
+        "label": "Connection",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 890,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "a40000000000b00e",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus": "5.62.1",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]

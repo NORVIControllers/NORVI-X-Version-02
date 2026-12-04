@@ -1,0 +1,1055 @@
+[
+    {
+        "id": "e6a4000000000001",
+        "type": "tab",
+        "label": "NORVI X1 AQ4 Modbus Dashboard",
+        "disabled": false,
+        "info": "NORVI X1 + X-AQ4 module over Modbus TCP: 4 output sliders (0-10 V), 4 ON/OFF switches, an All outputs OFF button, output indicators, table, X-AQ4 module status and online/offline status. Set the IP in the Modbus client config node (Read AQ4 > pencil icon next to Server).\nWrites go to holding registers 0-4 (function code 6). Reads use input registers 0-8 (function code 4). All channels start OFF. If you set a channel to 4-20 mA with CURRENT_CHANNELS in the sketch, change the same mask in the Value to register and Decode AQ4 data functions and the slider range.",
+        "env": []
+    },
+    {
+        "id": "e6a4000000000002",
+        "type": "modbus-client",
+        "name": "NORVI X1 (set IP here)",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.100",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "e6a4000000000003",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "e6a4000000000004",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "e6a4000000000005",
+        "type": "ui-page",
+        "name": "NORVI X1 AQ4",
+        "ui": "e6a4000000000003",
+        "path": "/aq4",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "e6a4000000000004",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "e6a4000000000006",
+        "type": "ui-group",
+        "name": "Output control",
+        "page": "e6a4000000000005",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e6a4000000000007",
+        "type": "ui-group",
+        "name": "Output state",
+        "page": "e6a4000000000005",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e6a4000000000008",
+        "type": "ui-group",
+        "name": "AQ4 Status",
+        "page": "e6a4000000000005",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e6a4000000000019",
+        "type": "comment",
+        "z": "e6a4000000000001",
+        "name": "SETTINGS: change IP, port and unit ID",
+        "info": "Double-click \"Read AQ4\", click the pencil icon next to Server,\nand edit Host (IP address), TCP port and Unit-Id.\nThis is the only place these settings are used.\nThe write nodes use the same client. Leave their Unit-Id empty.",
+        "x": 510,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "e6a400000000001a",
+        "type": "comment",
+        "z": "e6a4000000000001",
+        "name": "1. CONTROL: sliders write the output value (registers 0-3), switches write the enable mask (register 4)",
+        "info": "A slider writes its value in hundredths (5.00 V = 500) with function code 6 when you release it. All four channels are 0-10 V by default.\nA switch turns the channel ON or OFF (register 4, bit n = channel n+1). A channel that is OFF is high impedance. When a channel is switched ON it starts at the slider value.\nAll outputs OFF writes 0 to register 4.",
+        "x": 450,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "e6a400000000001b",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Value to register",
+        "func": "// Slider value (V, or mA for a 4-20 mA channel) -> register value in hundredths. msg.topic is \"ch1\"..\"ch4\".\nconst ch = parseInt(String(msg.topic).replace(\"ch\", \"\"), 10) - 1;\nlet v = Number(msg.payload);\nif (!(ch >= 0 && ch <= 3) || isNaN(v)) return null;\n// Must match CURRENT_CHANNELS in the sketch (bit n = CH(n+1) is 4-20 mA, 0 = all 0-10 V)\nconst CURRENT_CHANNELS = 0x00;\nconst current = ((CURRENT_CHANNELS >> ch) & 1) === 1;\nconst lo = current ? 4 : 0;\nconst hi = current ? 20 : 10;\nv = Math.min(hi, Math.max(lo, v));\nconst out = [null, null, null, null];\nout[ch] = { payload: Math.round(v * 100) };\nreturn out;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 200,
+        "wires": [
+            [
+                "e6a400000000000a"
+            ],
+            [
+                "e6a400000000000b"
+            ],
+            [
+                "e6a400000000000c"
+            ],
+            [
+                "e6a400000000000d"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000001c",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Enable mask",
+        "func": "// ON/OFF switch (1 = ON, 0 = OFF) -> new enable mask. msg.topic is \"ch1\"..\"ch4\".\nconst ch = parseInt(String(msg.topic).replace(\"ch\", \"\"), 10) - 1;\nif (!(ch >= 0 && ch <= 3)) return null;\nlet mask = flow.get(\"enableMask\") || 0;            // last mask read from register 4\nmask = (Number(msg.payload) === 1) ? (mask | (1 << ch)) : (mask & ~(1 << ch));\nflow.set(\"enableMask\", mask);\nmsg.payload = mask;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 520,
+        "wires": [
+            [
+                "e6a400000000000e"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000010",
+        "type": "ui-slider",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH1 slider",
+        "label": "CH1 output (V)",
+        "tooltip": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "payload": "",
+        "topic": "ch1",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "e6a400000000001b"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000014",
+        "type": "ui-switch",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH1 ON/OFF switch",
+        "label": "CH1 ON (off = high impedance)",
+        "tooltip": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "ch1",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 130,
+        "y": 470,
+        "wires": [
+            [
+                "e6a400000000001c"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000011",
+        "type": "ui-slider",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH2 slider",
+        "label": "CH2 output (V)",
+        "tooltip": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "payload": "",
+        "topic": "ch2",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 130,
+        "y": 190,
+        "wires": [
+            [
+                "e6a400000000001b"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000015",
+        "type": "ui-switch",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH2 ON/OFF switch",
+        "label": "CH2 ON (off = high impedance)",
+        "tooltip": "",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "ch2",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 130,
+        "y": 520,
+        "wires": [
+            [
+                "e6a400000000001c"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000012",
+        "type": "ui-slider",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH3 slider",
+        "label": "CH3 output (V)",
+        "tooltip": "",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "payload": "",
+        "topic": "ch3",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 130,
+        "y": 240,
+        "wires": [
+            [
+                "e6a400000000001b"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000016",
+        "type": "ui-switch",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH3 ON/OFF switch",
+        "label": "CH3 ON (off = high impedance)",
+        "tooltip": "",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "ch3",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 130,
+        "y": 570,
+        "wires": [
+            [
+                "e6a400000000001c"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000013",
+        "type": "ui-slider",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH4 slider",
+        "label": "CH4 output (V)",
+        "tooltip": "",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "outs": "end",
+        "payload": "",
+        "topic": "ch4",
+        "topicType": "str",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": 10,
+        "step": 0.1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "color": "",
+        "colorTrack": "",
+        "colorThumb": "",
+        "showTextField": false,
+        "x": 130,
+        "y": 290,
+        "wires": [
+            [
+                "e6a400000000001b"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000017",
+        "type": "ui-switch",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "CH4 ON/OFF switch",
+        "label": "CH4 ON (off = high impedance)",
+        "tooltip": "",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "false",
+        "topic": "ch4",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "evaluate": "true",
+        "onvalue": "1",
+        "onvalueType": "num",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "0",
+        "offvalueType": "num",
+        "officon": "",
+        "offcolor": "",
+        "animate": false,
+        "clickableArea": "switch",
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "e6a400000000001c"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000000a",
+        "type": "modbus-write",
+        "z": "e6a4000000000001",
+        "name": "Write CH1 code",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "0",
+        "quantity": "1",
+        "server": "e6a4000000000002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 640,
+        "y": 140,
+        "wires": [
+            [],
+            [
+                "e6a4000000000009"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000000b",
+        "type": "modbus-write",
+        "z": "e6a4000000000001",
+        "name": "Write CH2 code",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "1",
+        "quantity": "1",
+        "server": "e6a4000000000002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 640,
+        "y": 190,
+        "wires": [
+            [],
+            [
+                "e6a4000000000009"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000000c",
+        "type": "modbus-write",
+        "z": "e6a4000000000001",
+        "name": "Write CH3 code",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "2",
+        "quantity": "1",
+        "server": "e6a4000000000002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 640,
+        "y": 240,
+        "wires": [
+            [],
+            [
+                "e6a4000000000009"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000000d",
+        "type": "modbus-write",
+        "z": "e6a4000000000001",
+        "name": "Write CH4 code",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "3",
+        "quantity": "1",
+        "server": "e6a4000000000002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 640,
+        "y": 290,
+        "wires": [
+            [],
+            [
+                "e6a4000000000009"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000000e",
+        "type": "modbus-write",
+        "z": "e6a4000000000001",
+        "name": "Write enable mask",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "HoldingRegister",
+        "adr": "4",
+        "quantity": "1",
+        "server": "e6a4000000000002",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "1",
+        "x": 640,
+        "y": 520,
+        "wires": [
+            [],
+            [
+                "e6a4000000000009"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000018",
+        "type": "ui-button",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000006",
+        "name": "All outputs OFF button",
+        "label": "All outputs OFF",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "0",
+        "payloadType": "num",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "e6a400000000000e"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000009",
+        "type": "debug",
+        "z": "e6a4000000000001",
+        "name": "Write responses",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "e6a400000000001d",
+        "type": "comment",
+        "z": "e6a4000000000001",
+        "name": "2. READ: input registers 0-8 every 1 s (function code 4)",
+        "info": "0-3 output value (0.01 V, or 0.01 mA for a 4-20 mA channel), 4 enable mask, 5 heartbeat, 6 module status (0 not answering, 1 OK, 2 fail-safe, 3 hardware fault), 7 channels really outputting, 8 hardware alert bits.",
+        "x": 420,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "e6a400000000001e",
+        "type": "modbus-read",
+        "z": "e6a4000000000001",
+        "name": "Read AQ4",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "InputRegister",
+        "adr": "0",
+        "quantity": "9",
+        "rate": "1",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "e6a4000000000002",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 110,
+        "y": 760,
+        "wires": [
+            [
+                "e6a4000000000020",
+                "e6a400000000001f"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "e6a400000000001f",
+        "type": "debug",
+        "z": "e6a4000000000001",
+        "name": "Debug AQ4 data",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 330,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "e6a4000000000020",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Decode AQ4 data",
+        "func": "// Registers: 0-3 value (0.01 V, or 0.01 mA for a 4-20 mA channel), 4 enable mask, 5 heartbeat, 6 module status, 7 channels outputting, 8 hardware alert bits\nconst r = msg.payload;\nflow.set(\"enableMask\", r[4]);\n\n// Watchdog: remember when the heartbeat last changed\nconst hb = r[5];\nif (hb !== flow.get(\"lastHb\")) {\n    flow.set(\"lastHb\", hb);\n    flow.set(\"lastChange\", Date.now());\n}\n\n// Must match CURRENT_CHANNELS in the sketch (bit n = CH(n+1) is 4-20 mA, 0 = all 0-10 V)\nconst CURRENT_CHANNELS = 0x00;\n\nconst channels = [];\nfor (let i = 0; i < 4; i++) {\n    const current = ((CURRENT_CHANNELS >> i) & 1) === 1;\n    const on = ((r[4] >> i) & 1) === 1;\n    const active = ((r[7] >> i) & 1) === 1;\n    const value = r[i] / 100;\n    const lo = current ? 4 : 0;\n    const hi = current ? 20 : 10;\n    channels.push({\n        ch: i + 1,\n        value: value,\n        unit: current ? \"mA\" : \"V\",\n        type: current ? \"4-20 mA\" : \"0-10 V\",\n        on: on,\n        active: active,\n        state: !on ? \"OFF\" : (active ? \"ON\" : \"NOT OUTPUT\"),\n        percent: Math.round(Math.min(100, Math.max(0, (value - lo) / (hi - lo) * 100)) * 10) / 10\n    });\n}\n\nmsg.payload = { channels: channels, mask: r[4], heartbeat: hb, status: r[6], latch: r[8] };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 810,
+        "wires": [
+            [
+                "e6a4000000000021",
+                "e6a4000000000024",
+                "e6a4000000000022",
+                "e6a4000000000025"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000002b",
+        "type": "comment",
+        "z": "e6a4000000000001",
+        "name": "3. STATE: indicators show the commanded value and whether the module really outputs it",
+        "info": "The X-AQ4 has no readback of the real terminal voltage or current. The value is what the X1 commanded. The state shows ON (module is outputting), OFF (high impedance) or NOT OUTPUT (enabled but the module is in fail-safe or has a fault).",
+        "x": 450,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "e6a4000000000021",
+        "type": "ui-template",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000007",
+        "name": "Output indicators",
+        "order": 1,
+        "width": 6,
+        "height": 5,
+        "head": "",
+        "format": "<template>\n  <div class=\"aq4-wrap\">\n    <div v-for=\"c in (msg && msg.payload && msg.payload.channels) || []\" :key=\"c.ch\" class=\"aq4-ch\">\n      <div class=\"aq4-head\"><span class=\"aq4-name\">CH{{ c.ch }}</span><span class=\"aq4-mode\">{{ c.type }}</span></div>\n      <div class=\"aq4-val\">{{ c.value.toFixed(2) }} {{ c.unit }}</div>\n      <div class=\"aq4-bar\"><div class=\"aq4-fill\" :style=\"{ width: c.percent + '%' }\"></div></div>\n      <div class=\"aq4-sub\"><span :class=\"'aq4-state aq4-' + c.state.replace(' ', '')\">{{ c.state }}</span></div>\n    </div>\n    <div class=\"aq4-note\">Commanded value, not measured. OFF = high impedance.</div>\n  </div>\n</template>\n<style>\n.aq4-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }\n.aq4-ch { padding: 10px 12px; border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; }\n.aq4-head { display: flex; justify-content: space-between; align-items: baseline; }\n.aq4-name { font-weight: 600; }\n.aq4-mode { font-size: 0.8em; opacity: 0.7; }\n.aq4-val { font-size: 1.5em; font-weight: 700; margin: 4px 0 6px; }\n.aq4-bar { height: 10px; border-radius: 5px; background: rgba(128,128,128,0.25); overflow: hidden; }\n.aq4-fill { height: 100%; background: #0d74ce; }\n.aq4-sub { font-size: 0.85em; margin-top: 6px; }\n.aq4-state { font-weight: 600; padding: 1px 8px; border-radius: 10px; background: rgba(128,128,128,0.25); }\n.aq4-ON { background: #2e9d4f; color: #fff; }\n.aq4-NOTOUTPUT { background: #d64545; color: #fff; }\n.aq4-note { grid-column: 1 / -1; font-size: 0.8em; opacity: 0.7; }\n</style>",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 620,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e6a4000000000024",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Sync controls",
+        "func": "// Move a slider or ON/OFF switch only when the real value changed since the last read,\n// so a click or a drag is never overwritten by an older reading.\nconst ch = msg.payload.channels;\nconst lastValues = flow.get(\"lastValues\") || [];\nconst lastOn = flow.get(\"lastOn\") || [];\nconst out = [null, null, null, null, null, null, null, null];\nch.forEach((c, i) => {\n    if (lastValues[i] !== c.value) out[i] = { payload: c.value };\n    if (lastOn[i] !== c.on) out[4 + i] = { payload: c.on ? 1 : 0 };\n});\nflow.set(\"lastValues\", ch.map(c => c.value));\nflow.set(\"lastOn\", ch.map(c => c.on));\nreturn out;",
+        "outputs": 8,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 1060,
+        "wires": [
+            [
+                "e6a4000000000010"
+            ],
+            [
+                "e6a4000000000011"
+            ],
+            [
+                "e6a4000000000012"
+            ],
+            [
+                "e6a4000000000013"
+            ],
+            [
+                "e6a4000000000014"
+            ],
+            [
+                "e6a4000000000015"
+            ],
+            [
+                "e6a4000000000016"
+            ],
+            [
+                "e6a4000000000017"
+            ]
+        ]
+    },
+    {
+        "id": "e6a400000000002d",
+        "type": "comment",
+        "z": "e6a4000000000001",
+        "name": "4. TABLE: output summary",
+        "info": "Channel, terminals, output type, state and commanded value.",
+        "x": 450,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "e6a4000000000022",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Format table",
+        "func": "msg.payload = msg.payload.channels.map(c => ({\n    \"Channel\": \"CH\" + c.ch,\n    \"Terminals\": \"AOUT\" + c.ch + \" / AGND\",\n    \"Output type\": c.type,\n    \"State\": c.state,\n    \"Commanded value\": c.value.toFixed(2) + \" \" + c.unit\n}));\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 1230,
+        "wires": [
+            [
+                "e6a4000000000023"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000023",
+        "type": "ui-table",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000008",
+        "name": "AQ4 Table",
+        "label": "",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": false,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 850,
+        "y": 1230,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e6a400000000002f",
+        "type": "comment",
+        "z": "e6a4000000000001",
+        "name": "5. CONNECTION: ONLINE / OFFLINE watchdog",
+        "info": "ONLINE while the heartbeat register keeps changing, OFFLINE if it stops for 5 s.",
+        "x": 450,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "e6a4000000000027",
+        "type": "inject",
+        "z": "e6a4000000000001",
+        "name": "Every 1 s (connection check)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 1380,
+        "wires": [
+            [
+                "e6a4000000000028"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000028",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Connection status",
+        "func": "const age = Date.now() - (flow.get(\"lastChange\") || 0);\nmsg.payload = (age < 5000) ? \"ONLINE\" : \"OFFLINE\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 1420,
+        "wires": [
+            [
+                "e6a4000000000029"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000029",
+        "type": "ui-text",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000008",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Connection",
+        "label": "Connection",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 890,
+        "y": 1460,
+        "wires": []
+    },
+    {
+        "id": "e6a4000000000025",
+        "type": "function",
+        "z": "e6a4000000000001",
+        "name": "Module status",
+        "func": "// X-AQ4 module status from register 6 (I2C side only).\n// If the X1 itself is offline, the Connection line shows it.\nconst s = msg.payload.status;\nconst latch = msg.payload.latch;\nif (s === 1) msg.payload = \"OK\";\nelse if (s === 2) msg.payload = \"FAIL-SAFE (communication)\";\nelse if (s === 3) msg.payload = \"HARDWARE FAULT 0x\" + Number(latch).toString(16).toUpperCase();\nelse msg.payload = \"NOT RESPONDING\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 1500,
+        "wires": [
+            [
+                "e6a4000000000026"
+            ]
+        ]
+    },
+    {
+        "id": "e6a4000000000026",
+        "type": "ui-text",
+        "z": "e6a4000000000001",
+        "group": "e6a4000000000008",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "X-AQ4 module",
+        "label": "X-AQ4 module (I2C)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 890,
+        "y": 1540,
+        "wires": []
+    },
+    {
+        "id": "e6a4000000000032",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus": "5.62.1",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    }
+]

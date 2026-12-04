@@ -1,0 +1,558 @@
+[
+  {
+    "id": "d140a0000000a001",
+    "type": "tab",
+    "label": "NORVI X1 DI4 Modbus Dashboard",
+    "disabled": false,
+    "info": "NORVI X1 + X-DI4 module over Modbus TCP: 4 digital input ON/OFF indicators, state history chart, table and online/offline status. Set the IP in the Modbus client config node (Read DI4 > pencil icon next to Server).",
+    "env": []
+  },
+  {
+    "id": "d140a0000000a002",
+    "type": "modbus-client",
+    "name": "NORVI X1 (set IP here)",
+    "clienttype": "tcp",
+    "bufferCommands": true,
+    "stateLogEnabled": false,
+    "queueLogEnabled": false,
+    "failureLogEnabled": true,
+    "tcpHost": "192.168.1.100",
+    "tcpPort": 502,
+    "tcpType": "DEFAULT",
+    "serialPort": "/dev/ttyUSB",
+    "serialType": "RTU-BUFFERD",
+    "serialBaudrate": 9600,
+    "serialDatabits": 8,
+    "serialStopbits": 1,
+    "serialParity": "none",
+    "serialConnectionDelay": 100,
+    "serialAsciiResponseStartDelimiter": "0x3A",
+    "unit_id": 1,
+    "commandDelay": 1,
+    "clientTimeout": 1000,
+    "reconnectOnTimeout": true,
+    "reconnectTimeout": 2000,
+    "parallelUnitIdsAllowed": true,
+    "showErrors": false,
+    "showWarnings": true,
+    "showLogs": true
+  },
+  {
+    "id": "d140a0000000a003",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "d140a0000000a004",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#fcfcfd",
+      "primary": "#0d74ce",
+      "bgPage": "#f9f9fb",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "d140a0000000a005",
+    "type": "ui-page",
+    "name": "NORVI X1 DI4",
+    "ui": "d140a0000000a003",
+    "path": "/di4",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "d140a0000000a004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "d140a0000000a006",
+    "type": "ui-group",
+    "name": "Digital inputs",
+    "page": "d140a0000000a005",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "d140a0000000a007",
+    "type": "ui-group",
+    "name": "DI4 Status",
+    "page": "d140a0000000a005",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "d140a0000000c001",
+    "type": "comment",
+    "z": "d140a0000000a001",
+    "name": "SETTINGS: change IP, port and unit ID",
+    "info": "Double-click \"Read DI4\", click the pencil icon next to Server,\nand edit Host (IP address), TCP port and Unit-Id.\nThis is the only place these settings are used.",
+    "x": 510,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b001",
+    "type": "modbus-read",
+    "z": "d140a0000000a001",
+    "name": "Read DI4",
+    "topic": "",
+    "showStatusActivities": false,
+    "logIOActivities": false,
+    "showErrors": false,
+    "showWarnings": true,
+    "unitid": "",
+    "dataType": "InputRegister",
+    "adr": "0",
+    "quantity": "6",
+    "rate": "1",
+    "rateUnit": "s",
+    "delayOnStart": false,
+    "enableDeformedMessages": false,
+    "startDelayTime": "",
+    "server": "d140a0000000a002",
+    "useIOFile": false,
+    "ioFile": "",
+    "useIOForPayload": false,
+    "emptyMsgOnFail": false,
+    "x": 110,
+    "y": 140,
+    "wires": [
+      [
+        "d140a0000000b003",
+        "d140a0000000b002"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "d140a0000000b002",
+    "type": "debug",
+    "z": "d140a0000000a001",
+    "name": "Debug DI4 data",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 330,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b003",
+    "type": "function",
+    "z": "d140a0000000a001",
+    "name": "Decode DI4 data",
+    "func": "// Registers: 0-3 input state (1 = ON), 4 bitmask, 5 heartbeat\nconst r = msg.payload;\n\n// Watchdog: remember when the heartbeat last changed\nconst hb = r[5];\nif (hb !== flow.get(\"lastHb\")) {\n    flow.set(\"lastHb\", hb);\n    flow.set(\"lastChange\", Date.now());\n}\n\nmsg.payload = {\n    states: [r[0] === 1, r[1] === 1, r[2] === 1, r[3] === 1],\n    heartbeat: hb\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 200,
+    "wires": [
+      [
+        "d140a0000000b004",
+        "d140a0000000b00c",
+        "d140a0000000b005",
+        "d140a0000000b007"
+      ]
+    ]
+  },
+  {
+    "id": "d140a0000000c002",
+    "type": "comment",
+    "z": "d140a0000000a001",
+    "name": "1. READ: input registers 0-5 every 1 s",
+    "info": "Registers 0-3 input state (1 = ON, 0 = OFF), 4 bitmask of all inputs, 5 heartbeat.",
+    "x": 190,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000c003",
+    "type": "comment",
+    "z": "d140a0000000a001",
+    "name": "2. DECODE: raw registers to ON/OFF",
+    "info": "Converts registers to true/false per input and tracks heartbeat changes for the connection watchdog.",
+    "x": 300,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b004",
+    "type": "ui-template",
+    "z": "d140a0000000a001",
+    "group": "d140a0000000a006",
+    "name": "Input indicators",
+    "order": 2,
+    "width": 6,
+    "height": 3,
+    "head": "",
+    "format": "<template>\n  <div class=\"di4-wrap\">\n    <div v-for=\"(on, i) in (msg && msg.payload && msg.payload.states) || []\" :key=\"i\" class=\"di4-in\">\n      <span class=\"di4-dot\" :class=\"{ 'di4-on': on }\"></span>\n      <div>\n        <div class=\"di4-name\">IN{{ i + 1 }}</div>\n        <div class=\"di4-state\">{{ on ? 'ON' : 'OFF' }}</div>\n        <div class=\"di4-level\">{{ on ? 'above 15 V' : 'below 5 V' }}</div>\n      </div>\n    </div>\n  </div>\n</template>\n<style>\n.di4-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }\n.di4-in { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; }\n.di4-dot { width: 28px; height: 28px; border-radius: 50%; background: #9aa0a6; flex: none; }\n.di4-dot.di4-on { background: #2ca02c; box-shadow: 0 0 8px #2ca02c; }\n.di4-name { font-weight: 600; }\n.di4-state { font-size: 1.2em; font-weight: 700; }\n.di4-level { font-size: 0.8em; opacity: 0.7; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 620,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d140a0000000b00c",
+    "type": "function",
+    "z": "d140a0000000a001",
+    "name": "Input summary",
+    "func": "const s = msg.payload.states;\nmsg.payload = s.map((on, i) => \"IN\" + (i + 1) + \": \" + (on ? \"ON\" : \"OFF\")).join(\"   |   \");\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 260,
+    "wires": [
+      [
+        "d140a0000000b00d"
+      ]
+    ]
+  },
+  {
+    "id": "d140a0000000b00d",
+    "type": "ui-text",
+    "z": "d140a0000000a001",
+    "group": "d140a0000000a006",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Input status",
+    "label": "Input status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 850,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b005",
+    "type": "function",
+    "z": "d140a0000000a001",
+    "name": "Split for chart",
+    "func": "const s = msg.payload.states;\nreturn [s.map((on, i) => ({ topic: \"IN\" + (i + 1), payload: on ? 1 : 0 }))];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 320,
+    "wires": [
+      [
+        "d140a0000000b006"
+      ]
+    ]
+  },
+  {
+    "id": "d140a0000000b006",
+    "type": "ui-chart",
+    "z": "d140a0000000a001",
+    "group": "d140a0000000a006",
+    "name": "State chart",
+    "label": "Input state history (1 = ON, 0 = OFF)",
+    "order": 3,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "1",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 6,
+    "className": "",
+    "interpolation": "step",
+    "x": 850,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d140a0000000c004",
+    "type": "comment",
+    "z": "d140a0000000a001",
+    "name": "3. WIDGETS: indicators, status text, chart",
+    "info": "One ON/OFF indicator per input (ON above 15 V, OFF below 5 V as per the module datasheet), a status line and a state history chart.",
+    "x": 700,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b007",
+    "type": "function",
+    "z": "d140a0000000a001",
+    "name": "Format table",
+    "func": "const gpio = [\"IO5\", \"IO6\", \"IO7\", \"IO10\"];\nmsg.payload = msg.payload.states.map((on, i) => ({\n    \"Input\": \"IN\" + (i + 1),\n    \"GPIO\": gpio[i],\n    \"State\": on ? \"ON\" : \"OFF\",\n    \"Voltage level\": on ? \"above 15 V\" : \"below 5 V\"\n}));\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 400,
+    "wires": [
+      [
+        "d140a0000000b008"
+      ]
+    ]
+  },
+  {
+    "id": "d140a0000000b008",
+    "type": "ui-table",
+    "z": "d140a0000000a001",
+    "group": "d140a0000000a007",
+    "name": "DI4 Table",
+    "label": "",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "maxrows": 0,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 850,
+    "y": 400,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d140a0000000c005",
+    "type": "comment",
+    "z": "d140a0000000a001",
+    "name": "4. TABLE: input summary table",
+    "info": "Builds one row per input for the DI4 Table widget.",
+    "x": 1050,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b009",
+    "type": "inject",
+    "z": "d140a0000000a001",
+    "name": "Every 1 s (connection check)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 210,
+    "y": 360,
+    "wires": [
+      [
+        "d140a0000000b00a"
+      ]
+    ]
+  },
+  {
+    "id": "d140a0000000b00a",
+    "type": "function",
+    "z": "d140a0000000a001",
+    "name": "Connection status",
+    "func": "const age = Date.now() - (flow.get(\"lastChange\") || 0);\nmsg.payload = (age < 5000) ? \"ONLINE\" : \"OFFLINE\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 500,
+    "wires": [
+      [
+        "d140a0000000b00b"
+      ]
+    ]
+  },
+  {
+    "id": "d140a0000000b00b",
+    "type": "ui-text",
+    "z": "d140a0000000a001",
+    "group": "d140a0000000a007",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Connection",
+    "label": "Connection",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 890,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000c006",
+    "type": "comment",
+    "z": "d140a0000000a001",
+    "name": "5. CONNECTION: ONLINE / OFFLINE watchdog",
+    "info": "Every second checks the heartbeat. ONLINE if it changed within the last 5 s, otherwise OFFLINE, so stale data is never shown as live.",
+    "x": 280,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "d140a0000000b00e",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-contrib-modbus": "5.62.1",
+      "@flowfuse/node-red-dashboard": "1.37.0"
+    }
+  }
+]
