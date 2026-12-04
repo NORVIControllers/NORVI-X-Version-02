@@ -130,8 +130,4 @@ Test the flow `NORVI X-RTD4 - JSON.json` on a real NORVI X1 + RTD4.
 | 5.1 | Run for at least 3 hours | No freezing, no errors in the Node-RED log | PASS / FAIL | Duration: |
 | 5.2 | Check the debug sidebar / log after the run | No repeated errors or timeouts | PASS / FAIL | |
 
-### Summary
 
-Overall result: PASS / FAIL
-
-Issues found and fixes made:

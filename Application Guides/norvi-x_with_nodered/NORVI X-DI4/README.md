@@ -115,8 +115,3 @@ Test the flow `NORVI X-DI4 - JSON.json` on a real NORVI X1 + X-DI4.
 | 4.1 | Run for at least 3 hours | No freezing, no errors in the Node-RED log | PASS | Duration: |
 | 4.2 | Check the debug sidebar / log after the run | No repeated errors or timeouts | PASS | |
 
-### Summary
-
-Overall result: PASS
-
-Issues found and fixes made:

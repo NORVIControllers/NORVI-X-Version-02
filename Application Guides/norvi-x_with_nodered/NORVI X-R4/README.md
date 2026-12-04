@@ -149,8 +149,3 @@ Safety: the X-R4 switches loads up to 250 V AC / 30 V DC. Do all of section 2 wi
 | 4.1 | Run for at least 3 hours, switching relays now and then | No freezing, no errors in the Node-RED log, X-R4 module stays OK | | Duration: |
 | 4.2 | Check the Serial Monitor and the Node-RED log after the run | No repeated errors, timeouts or "X-R4 setup lost" messages | | |
 
-### Summary
-
-Overall result:
-
-Issues found and fixes made:

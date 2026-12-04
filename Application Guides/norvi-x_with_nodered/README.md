@@ -143,7 +143,6 @@ Problems with one module (wrong values, nothing switches, module not found) are 
 
 ## Links
 
-- NORVI product page: https://norvi.io/
+- NORVI product page: https://norvi.io/products/norvi-x-industrial-iot-controller/ 
 - Datasheets: [NORVI X CPU-ESPS3-X1](https://norvi.io/docs/norvi-x-cpu-esps3-x1-datasheet/), [NORVI X-DI4](https://norvi.io/docs/norvi-x-di4-datasheet/), [NORVI X-Q4](https://norvi.io/docs/norvi-x-q4-datasheet/), [NORVI X-R4](https://norvi.io/docs/norvi-x-r4-datasheet/), [NORVI X-AI4](https://norvi.io/docs/norvi-x-ai4-datasheet/), [NORVI X-AQ4](https://norvi.io/docs/norvi-x-aq4-datasheet/)
-- Firmware examples: https://github.com/NORVIControllers/NORVI-X-Version02
 - Contact: support@norvi.io

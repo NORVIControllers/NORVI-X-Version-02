@@ -141,8 +141,3 @@ Safety: the X-Q4 switches 24 V DC. Do the tests in section 2 with no load connec
 | 4.1 | Run for at least 3 hours, switching outputs now and then | No freezing, no errors in the Node-RED log | | Duration: |
 | 4.2 | Check the debug sidebar / log after the run | No repeated errors or timeouts | | |
 
-### Summary
-
-Overall result:
-
-Issues found and fixes made:

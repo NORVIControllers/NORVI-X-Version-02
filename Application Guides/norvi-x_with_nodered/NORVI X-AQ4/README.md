@@ -159,8 +159,4 @@ Safety: an analog output can start a motor, change a VFD speed or move a valve. 
 | 4.1 | Run for at least 3 hours with CH1 at 5 V and CH3 at 7.5 V | No freezing, no errors in the Node-RED log, the outputs stay within the accuracy of 2.3 | | Duration: |
 | 4.2 | Check the debug sidebar and the Serial Monitor after the run | No repeated errors or I2C failures | | |
 
-### Summary
 
-Overall result: PASS / FAIL
-
-Issues found and fixes made:
