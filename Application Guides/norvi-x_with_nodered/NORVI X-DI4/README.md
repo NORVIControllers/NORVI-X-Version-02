@@ -12,11 +12,11 @@ Node-RED flow and NORVI X1 firmware for the X-DI4 (4 isolated digital inputs). T
 | `NORVI X-DI4 - JSON.json` | The Node-RED flow. Import it in Node-RED (see the main README, Installation) |
 | `NORVI X-DI4 - PROGRAM.ino` | The NORVI X1 firmware (Arduino sketch). The Arduino IDE asks to move the sketch into a folder of the same name when you open it: click OK (see the main README, Firmware) |
 
-## Screenshots
+## Results
 
-<!-- ADD SCREENSHOT 1 HERE: Node-RED flow editor, the DI4 tab after Deploy (sidebars closed, no blue dots, Read node green "active") -->
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/dashboard2.png" width="1000" alt="My image">
 
-<!-- ADD SCREENSHOT 2 HERE: the dashboard at /dashboard/di4 -->
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/flow-editor2.png" width="1000" alt="My image">
 
 ## Hardware
 

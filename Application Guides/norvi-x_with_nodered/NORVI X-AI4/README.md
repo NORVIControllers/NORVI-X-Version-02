@@ -14,7 +14,7 @@ The X-AI4 is an **input** module, so the flow only reads. It measures four curre
 | `NORVI X-AI4 - JSON.json` | The Node-RED flow. Import it in Node-RED (see the main README, Installation) |
 | `NORVI X-AI4 - PROGRAM.ino` | The NORVI X1 firmware (Arduino sketch). The Arduino IDE asks to move the sketch into a folder of the same name when you open it: click OK (see the main README, Firmware) |
 
-## Screenshots
+## Results
 
 <img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/dashboard.png" width="1000" alt="My image">
 
