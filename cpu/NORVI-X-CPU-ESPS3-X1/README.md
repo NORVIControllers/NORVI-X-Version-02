@@ -19,7 +19,7 @@ This example demonstrates how to:
 
 - Configure and control **onboard and expansion I/O ports** using the **PCA9539** I/O expander.
 - Manage multiple inputs and outputs through the **PCA9539 expansion controller**.
-- Establish **RS-485 communication** using **manual flow control** for industrial data exchange.
+- Establish RS-485 communication using automatic direction control (Auto Direction) for industrial data exchange.
 - Interface with the integrated **TFT display** and **CST816S touch controller**, including performance benchmark testing.
 - Coordinate peripheral hardware including:
   - **DS3231 Real-Time Clock (RTC)**
