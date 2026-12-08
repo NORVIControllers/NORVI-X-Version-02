@@ -1,4 +1,3 @@
-NORVI X & X-DI4 Pulse Counter 
 
 # **NORVI X: Hardware Pulse Counter with X-DI4** 
 
