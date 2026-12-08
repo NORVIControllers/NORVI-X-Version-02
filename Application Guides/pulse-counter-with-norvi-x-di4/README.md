@@ -118,7 +118,7 @@ Counting pulses in a fixed window quantises the frequency to 1 _/_ ∆ _t_ . Wit
 
 ###### _≈_ 0 _._ 073 L/min _._ 
 
-A longer window improves resolution but slows the response; a shorter window responds faster but is noisier at low flow. One second is a practical compromise. The firmware divides by the _measured_ window length rather than assuming 1000 ms, so scheduler jitter does not bias the frequency 
+A longer window improves resolution but slows the response; a shorter window responds faster but is noisier at low flow. One second is a practical compromise. The firmware divides by the _measured_ window length rather than assuming 1000 ms, so scheduler jitter does not bias the frequency. 
 
 **_Table 3:_** _Expected frequency for a K-factor of 820 pulses/L_ 
 
@@ -233,13 +233,13 @@ drawValue() Erases only the rectangle of one field before redrawing it. Clearing
 
 ##### **7.1 Step 1: Verify the Display and Maths in Simulation** 
 
-1. Set SIM_MODE to 1 and upload the sketch using the board settings in Section 5. 
+1. Set SIM_MODE to 1 and upload the sketch using the board settings in Section 5
 
-2. Confirm the header reads FLOW MONITOR SIM and that the numbers move smoothly through the 0–50 L/min range (Figure 4). 
+2. Confirm the header reads FLOW MONITOR SIM and that the numbers move smoothly through the 0–50 L/min range (Figure 4)
 
-3. Check consistency on the screen: frequency divided by 820, multiplied by 60, must equal the flow reading, and the session volume must rise by roughly flow/60 litres each second. 
+3. Check consistency on the screen: frequency divided by 820, multiplied by 60, must equal the flow reading, and the session volume must rise by roughly flow/60 litres each second
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P5.jpeg" width="100" alt="NORVI X with X-DI4 running the flow monitor">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P5.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
 
 **_Figure 4:_** _NORVI X with X-DI4 running the flow monitor: live flow rate, pulse frequency, pulse count, session volume and trend_ 
 
