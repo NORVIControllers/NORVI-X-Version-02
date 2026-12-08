@@ -58,7 +58,7 @@ Figure 2 shows the two field devices as wired for this tutorial, and Figure 3 sh
 
 **_Figure 2:_** _Field devices of the test loop_ 
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/P4.png" width="1000" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P4.jpg" width="500" alt="My image">
 
 **_Figure 3:_** _Assembled test bench: pump, turbine sensor, NORVI X with X-DI4 and bench supply_ 
 
@@ -240,7 +240,7 @@ drawValue() Erases only the rectangle of one field before redrawing it. Clearing
 
 3. Check consistency on the screen: frequency divided by 820, multiplied by 60, must equal the flow reading, and the session volume must rise by roughly flow/60 litres each second. 
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/P5.png" width="1000" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P5.jpg" width="500" alt="My image">
 
 **_Figure 4:_** _NORVI X with X-DI4 running the flow monitor: live flow rate, pulse frequency, pulse count, session volume and trend_ 
 
