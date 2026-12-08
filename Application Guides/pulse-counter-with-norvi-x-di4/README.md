@@ -57,7 +57,7 @@ Figure 2 shows the two field devices as wired for this tutorial, and Figure 3 sh
 
 **_Figure 2:_** _Field devices of the test loop_ 
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P4.jpeg" width="500" alt="NORVI X with X-DI4 running the flow monitor">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P4.jpeg" width="500" alt="Assembled test bench: pump, turbine sensor, NORVI X with X-DI4 and bench supply">
 
 **_Figure 3:_** _Assembled test bench: pump, turbine sensor, NORVI X with X-DI4 and bench supply_ 
 
