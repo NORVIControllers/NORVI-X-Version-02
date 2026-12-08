@@ -59,8 +59,6 @@ Figure 2 shows the two field devices as wired for this tutorial, and Figure 3 sh
 
 <img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P4.jpeg" width="500" alt="Assembled test bench: pump, turbine sensor, NORVI X with X-DI4 and bench supply">
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/P4.jpeg" width="500" alt="Assembled test bench: pump, turbine sensor, NORVI X with X-DI4 and bench supply">
-
 
 **_Figure 3:_** _Assembled test bench: pump, turbine sensor, NORVI X with X-DI4 and bench supply_ 
 
