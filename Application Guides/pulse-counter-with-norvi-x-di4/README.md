@@ -118,7 +118,7 @@ Counting pulses in a fixed window quantises the frequency to 1 _/_ ∆ _t_ . Wit
 
 ###### _≈_ 0 _._ 073 L/min _._ 
 
-A longer window improves resolution but slows the response; a shorter window responds faster but is noisier at low flow. One second is a practical compromise. The firmware divides by the _measured_ window length rather than assuming 1000 ms, so scheduler jitter does not bias the frequency. 
+A longer window improves resolution but slows the response; a shorter window responds faster but is noisier at low flow. One second is a practical compromise. The firmware divides by the _measured_ window length rather than assuming 1000 ms, so scheduler jitter does not bias the frequency 
 
 **_Table 3:_** _Expected frequency for a K-factor of 820 pulses/L_ 
 
