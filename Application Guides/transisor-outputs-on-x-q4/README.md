@@ -2,7 +2,7 @@
 
 This application demonstrates local output control using a **NORVI X1-CPU** with an **X-Q4** expansion module. The firmware provides one digital ON/OFF output, one variable PWM output, and a three-state status indicator (stack light) on the onboard touchscreen.
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/norvi_x1_xq4_full_setup.png" width="1000" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/norvi_x1_xq4_full_setup.jpg" width="300" alt="My image">
 
 *Figure 1: NORVI X1, X-Q4 and 12VDC solenoid complete working setup.*
 
@@ -32,7 +32,7 @@ This application demonstrates local output control using a **NORVI X1-CPU** with
 
 ## Touchscreen Interface
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/norvi_x1_xq4_touchscreen.png" width="1000" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/norvi_x1_xq4_touchscreen.jpg" width="400" alt="My image">
 
 *Figure 2: Touchscreen interface showing the TR4 digital control, TR3 PWM slider and presets, and output status.*
 
@@ -104,11 +104,11 @@ The four presets (0 %, 25 %, 50 %, 100 %) update the PWM percentage and the phys
 
 Photographs from practical testing at different TR3 PWM settings are included as test evidence.
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/gpt_3.png" width="1000" alt="My image">
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/gpt_3.png" width="500" alt="My image">
 
 *Figure 3: Water output observed at the 50% TR3 PWM setting.*
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/gpt_2.png" width="1000" alt="My image">
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/gpt_2.png" width="500" alt="My image">
 
 *Figure 4: Water output observed at the 100% TR3 PWM setting.*
 
