@@ -32,7 +32,7 @@ This application demonstrates local output control using a **NORVI X1-CPU** with
 
 ## Touchscreen Interface
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/norvi_x1_xq4_touchscreen.png" width="1000" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/norvi_x1_xq4_touchscreen.jpg" width="200" alt="My image">
 
 *Figure 2: Touchscreen interface showing the TR4 digital control, TR3 PWM slider and presets, and output status.*
 
