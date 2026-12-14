@@ -1,0 +1,763 @@
+[
+    {
+        "id": "27a71448a74abab7",
+        "type": "tab",
+        "label": "NORVI X1 TC4 Modbus Dashboard",
+        "disabled": false,
+        "info": "NORVI X1 + TC4 module over Modbus TCP: 4 channel K-type thermocouple temperature gauges, table, history chart and online/offline status. Set the IP in the Modbus client config node (Read TC4 > pencil icon next to Server).",
+        "env": []
+    },
+    {
+        "id": "e9c13132fee2ecbc",
+        "type": "modbus-client",
+        "name": "NORVI X1 (set IP here)",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.100",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "bd0edcc4081eaa75",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "ca3657dc3c26f3d9",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "c4a96e34368029ad",
+        "type": "ui-page",
+        "name": "NORVI X1 TC4",
+        "ui": "bd0edcc4081eaa75",
+        "path": "/tc4",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ca3657dc3c26f3d9",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c23c503545b719f0",
+        "type": "ui-group",
+        "name": "TC4 Readings",
+        "page": "c4a96e34368029ad",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f742978d1a9b548c",
+        "type": "ui-group",
+        "name": "Temperatures",
+        "page": "c4a96e34368029ad",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "fc2d8a073fe86d61",
+        "type": "modbus-read",
+        "z": "27a71448a74abab7",
+        "name": "Read TC4",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "",
+        "dataType": "InputRegister",
+        "adr": "0",
+        "quantity": "9",
+        "rate": "1",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "e9c13132fee2ecbc",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 110,
+        "y": 120,
+        "wires": [
+            [
+                "4fef2fcd036b1e15"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "0887d10c6a4e5a68",
+        "type": "debug",
+        "z": "27a71448a74abab7",
+        "name": "Debug TC4 data",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 480,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "4fef2fcd036b1e15",
+        "type": "function",
+        "z": "27a71448a74abab7",
+        "name": "Scale TC4 data",
+        "func": "// Registers: 0-3 temperature (x10, signed), 4-7 fault code, 8 heartbeat\nconst r = msg.payload;\nconst toSigned = v => (v > 32767 ? v - 65536 : v);\n\n// Watchdog: remember when the heartbeat last changed\nconst hb = r[8];\nif (hb !== flow.get(\"lastHb\")) {\n    flow.set(\"lastHb\", hb);\n    flow.set(\"lastChange\", Date.now());\n}\n\nconst out = { channels: {}, heartbeat: hb };\n\nfor (let i = 0; i < 4; i++) {\n    const fault = r[4 + i];\n    const ok = (fault === 0);\n    out.channels[\"ch\" + (i + 1)] = {\n        temperature: ok ? toSigned(r[i]) / 10 : null,   // degC\n        fault: fault,\n        status: ok ? \"OK\" : (fault === 65535 ? \"NO COMM\" : \"FAULT \" + fault)\n    };\n}\n\nmsg.payload = out;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 250,
+        "y": 240,
+        "wires": [
+            [
+                "0887d10c6a4e5a68",
+                "2b813ef49436a162",
+                "446e455ae4c21db3",
+                "aa2cd30368e6e336"
+            ]
+        ]
+    },
+    {
+        "id": "2b813ef49436a162",
+        "type": "function",
+        "z": "27a71448a74abab7",
+        "name": "Format table",
+        "func": "const ch = msg.payload.channels;\nconst rows = [];\nfor (const name of [\"ch1\", \"ch2\", \"ch3\", \"ch4\"]) {\n    const c = ch[name];\n    rows.push({\n        \"Channel\": name.toUpperCase(),\n        \"Temperature (°C)\": c.temperature === null ? \"--\" : c.temperature,\n        \"Status\": c.status\n    });\n}\nmsg.payload = rows;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 460,
+        "wires": [
+            [
+                "387f30613fc798d2"
+            ]
+        ]
+    },
+    {
+        "id": "387f30613fc798d2",
+        "type": "ui-table",
+        "z": "27a71448a74abab7",
+        "group": "c23c503545b719f0",
+        "name": "TC4 Table",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "className": "",
+        "x": 950,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "29484173705c0537",
+        "type": "ui-text",
+        "z": "27a71448a74abab7",
+        "group": "c23c503545b719f0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Connection",
+        "label": "Connection",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 510,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "fc073f98ef56dad1",
+        "type": "inject",
+        "z": "27a71448a74abab7",
+        "name": "Every 1 s (connection check)",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 90,
+        "y": 400,
+        "wires": [
+            [
+                "f42ccd7487cb1a64"
+            ]
+        ]
+    },
+    {
+        "id": "f42ccd7487cb1a64",
+        "type": "function",
+        "z": "27a71448a74abab7",
+        "name": "Connection status",
+        "func": "const age = Date.now() - (flow.get(\"lastChange\") || 0);\nmsg.payload = (age < 5000) ? \"ONLINE\" : \"OFFLINE\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 480,
+        "wires": [
+            [
+                "29484173705c0537"
+            ]
+        ]
+    },
+    {
+        "id": "446e455ae4c21db3",
+        "type": "function",
+        "z": "27a71448a74abab7",
+        "name": "Split for gauges",
+        "func": "const ch = msg.payload.channels;\nconst gauges = [];\nconst chart = [];\n\nfor (let i = 1; i <= 4; i++) {\n    const c = ch[\"ch\" + i];\n    if (c.temperature === null) {\n        gauges.push({ payload: -50 });   // needle parked at minimum = no reading\n    } else {\n        gauges.push({ payload: c.temperature });\n        chart.push({ topic: \"CH\" + i, payload: c.temperature });\n    }\n}\nreturn [gauges[0], gauges[1], gauges[2], gauges[3], chart];",
+        "outputs": 5,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 360,
+        "wires": [
+            [
+                "42bc2ffe8b0bea60"
+            ],
+            [
+                "645a5ba41ec08848"
+            ],
+            [
+                "a98a80e26a6b8273"
+            ],
+            [
+                "578e783a8616b3a7"
+            ],
+            [
+                "0aae7e47f92e95bb"
+            ]
+        ]
+    },
+    {
+        "id": "42bc2ffe8b0bea60",
+        "type": "ui-gauge",
+        "z": "27a71448a74abab7",
+        "name": "CH1 gauge",
+        "group": "f742978d1a9b548c",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "CH1 Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-50",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "700",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1000",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-50",
+        "max": "1100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 930,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "645a5ba41ec08848",
+        "type": "ui-gauge",
+        "z": "27a71448a74abab7",
+        "name": "CH2 gauge",
+        "group": "f742978d1a9b548c",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "CH2 Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-50",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "700",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1000",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-50",
+        "max": "1100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 930,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a98a80e26a6b8273",
+        "type": "ui-gauge",
+        "z": "27a71448a74abab7",
+        "name": "CH3 gauge",
+        "group": "f742978d1a9b548c",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "CH3 Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-50",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "700",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1000",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-50",
+        "max": "1100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 930,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "578e783a8616b3a7",
+        "type": "ui-gauge",
+        "z": "27a71448a74abab7",
+        "name": "CH4 gauge",
+        "group": "f742978d1a9b548c",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "CH4 Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-50",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "700",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1000",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-50",
+        "max": "1100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 930,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0aae7e47f92e95bb",
+        "type": "ui-chart",
+        "z": "27a71448a74abab7",
+        "group": "f742978d1a9b548c",
+        "name": "Temperature chart",
+        "label": "Temperature history",
+        "order": 6,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 940,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aa2cd30368e6e336",
+        "type": "function",
+        "z": "27a71448a74abab7",
+        "name": "Sensor summary",
+        "func": "const ch = msg.payload.channels;\nmsg.payload = [\"ch1\", \"ch2\", \"ch3\", \"ch4\"]\n    .map(n => n.toUpperCase() + \": \" + ch[n].status)\n    .join(\"   |   \");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 220,
+        "wires": [
+            [
+                "f886f57978bb47bc"
+            ]
+        ]
+    },
+    {
+        "id": "f886f57978bb47bc",
+        "type": "ui-text",
+        "z": "27a71448a74abab7",
+        "group": "f742978d1a9b548c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Sensor status",
+        "label": "Sensor status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 920,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "19258b27424917aa",
+        "type": "comment",
+        "z": "27a71448a74abab7",
+        "name": "SETTINGS: change IP, port and unit ID",
+        "info": "Double-click \"Read TC4\", click the pencil icon next to Server,\nand edit Host (IP address), TCP port and Unit-Id.\nThis is the only place these settings are used.",
+        "x": 310,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "d7cfbdc47c94b296",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus": "5.62.1",
+            "@flowfuse/node-red-dashboard": "1.37.0"
+        }
+    },
+    {
+        "id": "cf5001fa89bfbfa6",
+        "type": "comment",
+        "z": "27a71448a74abab7",
+        "name": "1. READ: input registers 0-8 every 1 s",
+        "info": "Registers 0-3 temperature x10 (signed), 4-7 fault code per channel (0 = OK, 65535 = no communication), 8 heartbeat.",
+        "x": 250,
+        "y": 90,
+        "wires": []
+    },
+    {
+        "id": "95056d64c82868bc",
+        "type": "comment",
+        "z": "27a71448a74abab7",
+        "name": "2. SCALE: raw registers to named values",
+        "info": "Converts raw registers to degC, applies sign, builds status text. Also tracks heartbeat changes for the connection watchdog.",
+        "x": 300,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "7f5b6437d99592bc",
+        "type": "comment",
+        "z": "27a71448a74abab7",
+        "name": "3. TABLE: channel summary table",
+        "info": "Builds one row per channel for the TC4 Table widget.",
+        "x": 560,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "de21050e45bd37c9",
+        "type": "comment",
+        "z": "27a71448a74abab7",
+        "name": "4. CONNECTION: ONLINE / OFFLINE watchdog",
+        "info": "Every second checks the heartbeat. ONLINE if it changed within the last 5 s, otherwise OFFLINE, so stale data is never shown as live.",
+        "x": 300,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "0b78f19461c2b59b",
+        "type": "comment",
+        "z": "27a71448a74abab7",
+        "name": "5. GAUGES + CHART: temperature widgets",
+        "info": "Splits data into 4 gauges and a history chart. Channels with a fault show the needle at the minimum (-50) and are left out of the chart. Gauge range -50 to 1100 degC: green to 700, yellow to 1000, red above.",
+        "x": 930,
+        "y": 380,
+        "wires": []
+    }
+]

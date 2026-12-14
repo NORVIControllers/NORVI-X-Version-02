@@ -19,11 +19,11 @@ The X-AV4 is an **input** module, so the flow only reads. It measures four 0-10 
 
 **Flow in the Node-RED editor**
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/flow-editor av" width="500" alt="My image">
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/flow-editor av.png" width="1000" alt="My image">
 
 **Dashboard**
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/dashboard av.png" width="500" alt="My image">
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/dashboard av.png" width="1000" alt="My image">
 
 ## Hardware
 
@@ -161,8 +161,3 @@ Equipment: an adjustable 0-10 V DC source (a bench supply or a potentiometer fro
 | 4.1 | Run for at least 3 hours with a steady signal | No freezing, no errors in the Node-RED log, the reading stays within the accuracy of 2.2-2.4 | | Duration: |
 | 4.2 | Check the Serial Monitor and the Node-RED log after the run | No repeated errors, timeouts or "not answering" messages | | |
 
-### Summary
-
-Overall result:
-
-Issues found and fixes made:

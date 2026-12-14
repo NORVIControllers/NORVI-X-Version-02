@@ -1,0 +1,603 @@
+[
+  {
+    "id": "a90000000000a001",
+    "type": "tab",
+    "label": "NORVI X1 DA8 Modbus Dashboard",
+    "disabled": false,
+    "info": "NORVI X1 + X-DA8 module over Modbus TCP: 8 AC digital input ON/OFF indicators, state history chart, table, X-DA8 module status and online/offline status. Set the IP in the Modbus client config node (Read DA8 > pencil icon next to Server).",
+    "env": []
+  },
+  {
+    "id": "a90000000000a002",
+    "type": "modbus-client",
+    "name": "NORVI X1 (set IP here)",
+    "clienttype": "tcp",
+    "bufferCommands": true,
+    "stateLogEnabled": false,
+    "queueLogEnabled": false,
+    "failureLogEnabled": true,
+    "tcpHost": "192.168.1.100",
+    "tcpPort": 502,
+    "tcpType": "DEFAULT",
+    "serialPort": "/dev/ttyUSB",
+    "serialType": "RTU-BUFFERD",
+    "serialBaudrate": 9600,
+    "serialDatabits": 8,
+    "serialStopbits": 1,
+    "serialParity": "none",
+    "serialConnectionDelay": 100,
+    "serialAsciiResponseStartDelimiter": "0x3A",
+    "unit_id": 1,
+    "commandDelay": 1,
+    "clientTimeout": 1000,
+    "reconnectOnTimeout": true,
+    "reconnectTimeout": 2000,
+    "parallelUnitIdsAllowed": true,
+    "showErrors": false,
+    "showWarnings": true,
+    "showLogs": true
+  },
+  {
+    "id": "a90000000000a003",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "a90000000000a004",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#fcfcfd",
+      "primary": "#0d74ce",
+      "bgPage": "#f9f9fb",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "a90000000000a005",
+    "type": "ui-page",
+    "name": "NORVI X1 DA8",
+    "ui": "a90000000000a003",
+    "path": "/da8",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "a90000000000a004",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "a90000000000a006",
+    "type": "ui-group",
+    "name": "AC digital inputs",
+    "page": "a90000000000a005",
+    "width": 6,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "a90000000000a007",
+    "type": "ui-group",
+    "name": "DA8 Status",
+    "page": "a90000000000a005",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "a90000000000c001",
+    "type": "comment",
+    "z": "a90000000000a001",
+    "name": "SETTINGS: change IP, port and unit ID",
+    "info": "Double-click \"Read DA8\", click the pencil icon next to Server,\nand edit Host (IP address), TCP port and Unit-Id.\nThis is the only place these settings are used.",
+    "x": 510,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b001",
+    "type": "modbus-read",
+    "z": "a90000000000a001",
+    "name": "Read DA8",
+    "topic": "",
+    "showStatusActivities": false,
+    "logIOActivities": false,
+    "showErrors": false,
+    "showWarnings": true,
+    "unitid": "",
+    "dataType": "InputRegister",
+    "adr": "0",
+    "quantity": "11",
+    "rate": "1",
+    "rateUnit": "s",
+    "delayOnStart": false,
+    "enableDeformedMessages": false,
+    "startDelayTime": "",
+    "server": "a90000000000a002",
+    "useIOFile": false,
+    "ioFile": "",
+    "useIOForPayload": false,
+    "emptyMsgOnFail": false,
+    "x": 110,
+    "y": 140,
+    "wires": [
+      [
+        "a90000000000b003",
+        "a90000000000b002"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "a90000000000b002",
+    "type": "debug",
+    "z": "a90000000000a001",
+    "name": "Debug DA8 data",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 330,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b003",
+    "type": "function",
+    "z": "a90000000000a001",
+    "name": "Decode DA8 data",
+    "func": "// Registers: 0-7 input state (1 = ON), 8 bitmask, 9 heartbeat, 10 X-DA8 module status (1 = answers on I2C)\nconst r = msg.payload;\n\n// Watchdog: remember when the heartbeat last changed\nconst hb = r[9];\nif (hb !== flow.get(\"lastHb\")) {\n    flow.set(\"lastHb\", hb);\n    flow.set(\"lastChange\", Date.now());\n}\n\nmsg.payload = {\n    states: r.slice(0, 8).map(v => v === 1),\n    heartbeat: hb,\n    module: r[10] === 1\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 330,
+    "y": 200,
+    "wires": [
+      [
+        "a90000000000b004",
+        "a90000000000b00c",
+        "a90000000000b005",
+        "a90000000000b007",
+        "a90000000000b010"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000c002",
+    "type": "comment",
+    "z": "a90000000000a001",
+    "name": "1. READ: input registers 0-10 every 1 s",
+    "info": "Registers 0-7 input state (1 = ON, 0 = OFF), 8 bitmask of all inputs, 9 heartbeat, 10 X-DA8 module status (1 = answering on I2C).",
+    "x": 190,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "a90000000000c003",
+    "type": "comment",
+    "z": "a90000000000a001",
+    "name": "2. DECODE: raw registers to ON/OFF",
+    "info": "Converts registers to true/false per input, tracks heartbeat changes for the connection watchdog and passes on the module status.",
+    "x": 300,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b004",
+    "type": "ui-template",
+    "z": "a90000000000a001",
+    "group": "a90000000000a006",
+    "name": "Input indicators",
+    "order": 2,
+    "width": 6,
+    "height": 5,
+    "head": "",
+    "format": "<template>\n  <div class=\"da8-wrap\">\n    <div v-for=\"(on, i) in (msg && msg.payload && msg.payload.states) || []\" :key=\"i\" class=\"da8-in\">\n      <span class=\"da8-dot\" :class=\"{ 'da8-on': on && msg.payload.module }\"></span>\n      <div>\n        <div class=\"da8-name\">AC{{ i + 1 }}</div>\n        <div class=\"da8-state\">{{ !msg.payload.module ? '--' : (on ? 'ON' : 'OFF') }}</div>\n        <div class=\"da8-level\">{{ !msg.payload.module ? 'no module' : (on ? 'AC present' : 'no AC') }}</div>\n      </div>\n    </div>\n  </div>\n</template>\n<style>\n.da8-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }\n.da8-in { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid rgba(128,128,128,0.35); border-radius: 6px; }\n.da8-dot { width: 28px; height: 28px; border-radius: 50%; background: #9aa0a6; flex: none; }\n.da8-dot.da8-on { background: #2ca02c; box-shadow: 0 0 8px #2ca02c; }\n.da8-name { font-weight: 600; }\n.da8-state { font-size: 1.2em; font-weight: 700; }\n.da8-level { font-size: 0.8em; opacity: 0.7; }\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 620,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a90000000000b00c",
+    "type": "function",
+    "z": "a90000000000a001",
+    "name": "Input summary",
+    "func": "const s = msg.payload.states;\nmsg.payload = msg.payload.module\n    ? s.map((on, i) => \"AC\" + (i + 1) + \": \" + (on ? \"ON\" : \"OFF\")).join(\"   |   \")\n    : \"X-DA8 not responding\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 260,
+    "wires": [
+      [
+        "a90000000000b00d"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000b00d",
+    "type": "ui-text",
+    "z": "a90000000000a001",
+    "group": "a90000000000a006",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Input status",
+    "label": "Input status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 850,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b005",
+    "type": "function",
+    "z": "a90000000000a001",
+    "name": "Split for chart",
+    "func": "if (!msg.payload.module) return null;   // no chart points while the module is missing\nconst s = msg.payload.states;\nreturn [s.map((on, i) => ({ topic: \"AC\" + (i + 1), payload: on ? 1 : 0 }))];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 320,
+    "wires": [
+      [
+        "a90000000000b006"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000b006",
+    "type": "ui-chart",
+    "z": "a90000000000a001",
+    "group": "a90000000000a006",
+    "name": "State chart",
+    "label": "Input state history (1 = ON, 0 = OFF)",
+    "order": 3,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "1",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 4,
+    "showLegend": true,
+    "removeOlder": "10",
+    "removeOlderUnit": "60",
+    "removeOlderPoints": "",
+    "colors": [
+      "#0095ff",
+      "#ff0000",
+      "#ff7f0e",
+      "#2ca02c",
+      "#a347e1",
+      "#d62728",
+      "#ff9896",
+      "#9467bd",
+      "#c5b0d5"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 6,
+    "height": 6,
+    "className": "",
+    "interpolation": "step",
+    "x": 850,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a90000000000c004",
+    "type": "comment",
+    "z": "a90000000000a001",
+    "name": "3. WIDGETS: indicators, status text, chart",
+    "info": "One ON/OFF indicator per input (ON = AC voltage present), a status line and a state history chart.",
+    "x": 700,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b007",
+    "type": "function",
+    "z": "a90000000000a001",
+    "name": "Format table",
+    "func": "const bits = [\"IO0\", \"IO1\", \"IO2\", \"IO3\", \"IO4\", \"IO5\", \"IO6\", \"IO7\"];   // PCA9538 bit of AC1..AC8 (assumed, see README)\nconst ok = msg.payload.module;\nmsg.payload = msg.payload.states.map((on, i) => ({\n    \"Input\": \"AC\" + (i + 1),\n    \"PCA9538 bit\": bits[i],\n    \"State\": ok ? (on ? \"ON\" : \"OFF\") : \"--\",\n    \"AC signal\": ok ? (on ? \"present\" : \"none\") : \"no module\"\n}));\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 400,
+    "wires": [
+      [
+        "a90000000000b008"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000b008",
+    "type": "ui-table",
+    "z": "a90000000000a001",
+    "group": "a90000000000a007",
+    "name": "DA8 Table",
+    "label": "",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "maxrows": 0,
+    "passthru": false,
+    "autocols": true,
+    "showSearch": true,
+    "deselect": true,
+    "selectionType": "none",
+    "columns": [],
+    "mobileBreakpoint": "sm",
+    "mobileBreakpointType": "defaults",
+    "action": "replace",
+    "className": "",
+    "x": 850,
+    "y": 400,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a90000000000c005",
+    "type": "comment",
+    "z": "a90000000000a001",
+    "name": "4. TABLE: input summary table",
+    "info": "Builds one row per input for the DA8 Table widget.",
+    "x": 1050,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b009",
+    "type": "inject",
+    "z": "a90000000000a001",
+    "name": "Every 1 s (connection check)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 210,
+    "y": 360,
+    "wires": [
+      [
+        "a90000000000b00a"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000b00a",
+    "type": "function",
+    "z": "a90000000000a001",
+    "name": "Connection status",
+    "func": "const age = Date.now() - (flow.get(\"lastChange\") || 0);\nmsg.payload = (age < 5000) ? \"ONLINE\" : \"OFFLINE\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 530,
+    "y": 520,
+    "wires": [
+      [
+        "a90000000000b00b"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000b00b",
+    "type": "ui-text",
+    "z": "a90000000000a001",
+    "group": "a90000000000a007",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "Connection",
+    "label": "Connection",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 890,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "a90000000000c006",
+    "type": "comment",
+    "z": "a90000000000a001",
+    "name": "5. CONNECTION: ONLINE / OFFLINE watchdog",
+    "info": "Every second checks the heartbeat. ONLINE if it changed within the last 5 s, otherwise OFFLINE, so stale data is never shown as live.",
+    "x": 280,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "a90000000000b00e",
+    "type": "global-config",
+    "env": [],
+    "modules": {
+      "node-red-contrib-modbus": "5.62.1",
+      "@flowfuse/node-red-dashboard": "1.37.0"
+    }
+  },
+  {
+    "id": "a90000000000b010",
+    "type": "function",
+    "z": "a90000000000a001",
+    "name": "Module status",
+    "func": "// X-DA8 module status from register 10 (I2C side only).\n// If the X1 itself is offline, the Connection line shows it.\nmsg.payload = msg.payload.module ? \"OK\" : \"NOT RESPONDING\";\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 620,
+    "y": 460,
+    "wires": [
+      [
+        "a90000000000b011"
+      ]
+    ]
+  },
+  {
+    "id": "a90000000000b011",
+    "type": "ui-text",
+    "z": "a90000000000a001",
+    "group": "a90000000000a007",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "X-DA8 module",
+    "label": "X-DA8 module (I2C)",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#717171",
+    "wrapText": false,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 890,
+    "y": 460,
+    "wires": []
+  }
+]
