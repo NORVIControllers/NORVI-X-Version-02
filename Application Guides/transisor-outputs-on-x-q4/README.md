@@ -2,7 +2,7 @@
 
 This application demonstrates local output control using a **NORVI X1-CPU** with an **X-Q4** expansion module. The firmware provides one digital ON/OFF output, one variable PWM output, and a three-state status indicator (stack light) on the onboard touchscreen.
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/norvi_x1_xq4_full_setup.jpeg" width="1000" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/norvi_x1_xq4_full_setup.jpg" width="500" alt="My image">
 
 *Figure 1: NORVI X1, X-Q4 and 12VDC solenoid complete working setup.*
 
