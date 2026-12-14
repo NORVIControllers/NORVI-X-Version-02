@@ -145,8 +145,3 @@ Equipment: a 4-20 mA source or loop calibrator is best. Alternatively a real 4-2
 | 4.1 | Run for at least 3 hours with a steady signal | No freezing, no errors in the Node-RED log, the reading stays within the accuracy of 2.2-2.4 | PASS | Duration: |
 | 4.2 | Check the Serial Monitor and the Node-RED log after the run | No repeated errors, timeouts or "not answering" messages | PASS | Reported by the tester; values and times not recorded |
 
-### Summary
-
-Overall result: PASS, reported by the tester. No firmware or flow changes were needed after the hardware tests.
-
-Issues found and fixes made:
