@@ -30,6 +30,12 @@ The Norvi library is already included in Neural Studio. There is nothing to inst
 2. Restart the Arduino IDE.
 3. Select your NORVI-XN board, then open File > Examples > Norvi. Five examples are included: `PublishExample`, `WatchExample`, `AlertExample`, `CommandExample` and `SettingExample`.
 
+## Board settings
+
+Before you compile and upload, set **USB CDC On Boot** to **Disabled**. In the Arduino IDE it is under Tools > USB CDC On Boot. Check it every time you build, and again after you select or change the board.
+
+If USB CDC On Boot is enabled, the library cannot reach your cloud. Commands and settings never arrive, `Norvi.connected()` stays false, `Norvi.time()` stays 0, `Norvi.deviceId()` stays empty, and Neural Insight shows `-408 no response from device program` for your commands. Set it to Disabled, then compile and upload the sketch again.
+
 ## Quick start
 
 ```cpp
