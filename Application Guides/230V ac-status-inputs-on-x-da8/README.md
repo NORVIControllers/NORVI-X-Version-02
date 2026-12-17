@@ -2,7 +2,7 @@
 
 Reading contactor, breaker and phase presence safely with a NORVI X1 CPU and an X-DA8 expansion module.
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/S3.png" width="500" alt="My image">
+<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/S5.png" width="500" alt="My image">
 
 *Figure 1: Bench setup. NORVI X1 CPU (left), X-DA8 module (centre) and CHNT NC1-1810 contactor (right) with 230 V applied. Both status strips are green and LEDs 1 and 2 on the X-DA8 are lit.*
 
@@ -65,22 +65,6 @@ Install **LovyanGFX** from the Arduino Library Manager. `Wire` is part of the ES
 
 The ESP32-S3 host reads the PCA9538 expander of the X-DA8 over the internal expansion bus (I2C: SDA = IO8, SCL = IO9). The expander reports the state of the eight opto-isolated inputs. The host inverts the active-low bits, debounces them and redraws the display.
 
-```mermaid
-flowchart TD
-    A["Power ON"] --> B["Initialise hardware I2C, PCA9538 and SPI display"]
-    B --> C["Initialise ST7789 display, draw static card layout"]
-    C --> D["Read X-DA8 inputs (PCA9538 over I2C)"]
-    D --> E["Invert active-low logic, stable ON/OFF debounce"]
-    E --> F{"SUPPLY ON?"}
-    F -->|No| G["SUPPLY strip red"]
-    F -->|Yes| H["SUPPLY strip green"]
-    G --> I{"CONTACTOR ON?"}
-    H --> I
-    I -->|No| J["CONTACTOR strip red"]
-    I -->|Yes| K["CONTACTOR strip green"]
-    J --> D
-    K --> D
-```
 <img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/S1.png" width="500" alt="My image">
 
 *Figure 2: Firmware execution flow. The SUPPLY strip turns green when AC1 is live; the CONTACTOR strip is evaluated from AC2.*
@@ -167,16 +151,6 @@ When the socket is switched on, AC1 sees 230 V, which confirms that supply is pr
 | Socket neutral N | X-DA8 **N** | Common reference for all inputs |
 | Earth E | Not connected | Bench test only (marked X in the diagram) |
 
-```mermaid
-flowchart LR
-    S["Switched 230 V socket"] -->|"L: supply sense"| AC1["X-DA8 AC1"]
-    S -->|"L"| A1["Contactor coil A1"]
-    S -->|"L"| L1["Contactor 1/L1"]
-    L1 -->|"main pole closes with coil"| T1["Contactor 2/T1"]
-    T1 -->|"contactor feedback"| AC2["X-DA8 AC2"]
-    S -->|"N"| A2["Contactor coil A2"]
-    S -->|"N: common reference"| N["X-DA8 N"]
-```
 <img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/S3.png" width="500" alt="My image">
 
 *Figure 3: Signal chain between the socket, the contactor and the X-DA8.*
@@ -203,13 +177,18 @@ The onboard display shows a header and two status cards. The state is indicated 
 | CONTACTOR (IN2) | Red | Main pole open; no voltage on AC2 |
 | Both cards | Orange | No valid reading; the X-DA8 is not responding |
 
-| Figure 5a: Supply and contactor ON | Figure 5b: Supply and contactor OFF | Figure 5c: X-DA8 not connected |
-| :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpg" width="400" alt="My image">| <img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpg" width="400" alt="My image"> | <img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S7.jpg" width="400" alt="My image">
 
-| Both strips green | Both strips red | Both strips orange |
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpg" width="400" alt="My image">
+ 
+ Figure 5a: Supply and contactor ON (Both strips green )
 
-*Figure 5: Display states observed on the test setup, (a) supply and contactor ON, (b) supply and contactor OFF, (c) X-DA8 not connected.*
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S4.jpg" width="400" alt="My image">
+
+Figure 5b: Supply and contactor OFF(Both strips red)
+
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S7.jpg" width="400" alt="My image">
+
+Figure 5c: X-DA8 not connected(Both strips orange)
 
 ### Combined interpretation
 
