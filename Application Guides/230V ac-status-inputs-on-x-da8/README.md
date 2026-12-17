@@ -2,7 +2,7 @@
 
 Reading contactor, breaker and phase presence safely with a NORVI X1 CPU and an X-DA8 expansion module.
 
-<img src="https://github.com/NORVIControllers/NORVI-X-Version-02/blob/main/docs/Images/S5.png" width="500" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S5.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
 
 *Figure 1: Bench setup. NORVI X1 CPU (left), X-DA8 module (centre) and CHNT NC1-1810 contactor (right) with 230 V applied. Both status strips are green and LEDs 1 and 2 on the X-DA8 are lit.*
 
@@ -178,15 +178,14 @@ The onboard display shows a header and two status cards. The state is indicated 
 | Both cards | Orange | No valid reading; the X-DA8 is not responding |
 
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpg" width="400" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
  
  Figure 5a: Supply and contactor ON (Both strips green )
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S4.jpg" width="400" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S4.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
 
 Figure 5b: Supply and contactor OFF(Both strips red)
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S7.jpg" width="400" alt="My image">
 <img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S7.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
 
 Figure 5c: X-DA8 not connected(Both strips orange)
