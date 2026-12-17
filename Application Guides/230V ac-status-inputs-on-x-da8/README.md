@@ -287,22 +287,8 @@ Yes, and it is preferable. This example uses the main pole 1/L1-2/T1 because it 
 **8. Can I feed AC1 and AC2 from different phases?**
 No. The eight inputs share one neutral terminal (N). Never mix circuits from different phases or isolated AC sources on the same module. Always connect N to the neutral of the same circuit as the inputs.
 
----
-
-## Repository Contents
-
-| File | Description |
-| --- | --- |
-| `NORVI_X_DA8_230V_AC_Status-Inputs.ino` | Arduino sketch for the NORVI X1 + X-DA8 |
-| `images/` | Photos and wiring diagram used in this README |
-
----
 
 ## References
 
-1. NORVI, *X-DA8 User Guide and Datasheet*: <https://norvi.io>
-2. NORVI, *CPU-ESPS3-X1 User Guide*: <https://norvi.io>
-3. NORVI, *X On-Board I/O Guide*: <https://norvi.io>
-4. CHINT, *NC1 AC Contactor Datasheet*: <https://www.chintglobal.com>
-5. LovyanGFX, *LovyanGFX Graphics Library*: <https://github.com/lovyan03/LovyanGFX>
-6. NXP, *PCA9538 8-bit I2C-bus I/O Expander*: <https://www.nxp.com>
+- NORVI X-DA8 User Guide and Datasheet (norvi.io/docs)
+- [NORVI-X-Version-02 GitHub](https://github.com/NORVIControllers/NORVI-X-Version-02)
