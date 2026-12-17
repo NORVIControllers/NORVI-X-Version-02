@@ -76,7 +76,7 @@ The NORVI X-R8 is an 8-channel relay output expansion module for the NORVI X mod
 #include <PCA9538.h>
 #include <Wire.h>
 
-#define PCA9538_ADDR 0x73
+#define PCA9538_ADDR 0x72
 
 PCA9538 io(PCA9538_ADDR);
 
