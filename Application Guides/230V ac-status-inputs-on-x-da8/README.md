@@ -178,11 +178,11 @@ The onboard display shows a header and two status cards. The state is indicated 
 | Both cards | Orange | No valid reading; the X-DA8 is not responding |
 
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S5.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
  
  Figure 5a: Supply and contactor ON (Both strips green )
 
-<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S4.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S6.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
 
 Figure 5b: Supply and contactor OFF(Both strips red)
 
