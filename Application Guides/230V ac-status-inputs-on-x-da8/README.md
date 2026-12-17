@@ -187,6 +187,7 @@ The onboard display shows a header and two status cards. The state is indicated 
 Figure 5b: Supply and contactor OFF(Both strips red)
 
 <img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S7.jpg" width="400" alt="My image">
+<img src="https://raw.githubusercontent.com/NORVIControllers/NORVI-X-Version-02/main/docs/Images/S7.jpeg" width="300" alt="NORVI X with X-DI4 running the flow monitor">
 
 Figure 5c: X-DA8 not connected(Both strips orange)
 
