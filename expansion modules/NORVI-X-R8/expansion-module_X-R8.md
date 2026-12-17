@@ -26,7 +26,7 @@ The NORVI X-R8 is an 8-channel relay output expansion module for the NORVI X mod
 ## I2C Address
 | Property | Value |
 |---|---|
-| Default address | 0x73 |
+| Default address | 0x72 |
 | Address selectable? | Yes via DIP switch |
 | Address range if selectable | 0x70-0x73 |
 | Conflicts with | X-DI8, X-Q8, X-DA8 |
