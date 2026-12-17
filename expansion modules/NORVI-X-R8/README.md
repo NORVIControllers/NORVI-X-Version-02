@@ -14,7 +14,7 @@ This example shows how to:
 
 - Integrate the R8 Module into the NORVI X CPU  
 - Control and monitor the status of 8 relay outputs  
-- Initialize the PCA9538 I/O Expander at address `0x73`  
+- Initialize the PCA9538 I/O Expander at address `0x72`  
 - Use the `LovyanGFX` library to display real-time status updates  
 - Implement a basic I2C scanner to detect connected peripherals  
 
